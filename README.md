@@ -14,9 +14,10 @@ Site estático (HTML + imagens).
 
 ## Deploy
 
+No ar em https://autowebplus.com.br (Hostinger).
+
 `deploy.php` baixa a branch `main` deste repositório e atualiza os arquivos do site.
-Depois que o domínio estiver na hospedagem, coloque o `deploy.php` na pasta do site e cadastre um webhook
-do GitHub (evento push, JSON) apontando para `https://SEU-DOMINIO/deploy.php`:
-cada envio para a `main` passa a ir para o ar sozinho.
+Ele fica na pasta do site (`public_html`) e é chamado por um webhook do GitHub (evento push, JSON)
+em `https://autowebplus.com.br/deploy.php`: cada envio para a `main` vai para o ar sozinho.
 
 Os arquivos `README.md` e `.gitignore` ficam só aqui no GitHub.
