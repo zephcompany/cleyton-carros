@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
+<script>/* VSL: esconde o resto da página até o tempo de vídeo assistido (?semdelay na URL libera para revisar) */
+(function(){try{if(location.search.indexOf('semdelay')>-1||localStorage.getItem('aw_vsl')==='1')return}catch(e){}document.documentElement.classList.add('vsl-lock')})()</script>
 <style>
 /* ============ TOKENS ============ */
 :root,.dark{
@@ -559,6 +561,33 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
   .btn{font-size:15px}
   .teia__nome{font-size:30px}
 }
+
+/* ============ VSL (topo) + trava de 3 min ============ */
+html.vsl-lock .esconder,html.vsl-lock .nav__links,html.vsl-lock .nav__cta,html.vsl-lock .nav__burger{display:none!important}
+html.vsl-lock .rodape{padding-top:10px}
+.vsl-gatilho{display:none}
+.hero__card{align-items:center;min-height:0}
+.hero__simbolo{display:none}
+.hero__in{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(118px,10vw,140px) clamp(18px,4.4vw,64px) clamp(34px,4.2vw,60px)}
+.hero h1{max-width:1080px;margin:0 auto clamp(26px,2.8vw,40px);font-size:clamp(27px,3.35vw,50px)}
+.vsl{width:min(100%,940px);margin:0 auto}
+.vsl__frame{position:relative;border-radius:22px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 6px rgba(233,40,159,.09),0 40px 90px -34px rgba(233,40,159,.75),0 0 120px -40px rgba(116,35,174,.9)}
+.vsl__frame vturb-smartplayer{position:relative;z-index:0}
+.vsl__frame::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(245,70,185,.6)}
+.vsl__nota{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-size:14px;color:var(--muted)}
+.vsl__nota .i{width:22px;height:22px;padding:6px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#f7389f,#8f24ad);box-shadow:0 0 16px -2px rgba(233,40,159,.8)}
+.hero__row{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px;width:min(100%,760px);margin-top:clamp(28px,3vw,42px);padding-top:clamp(26px,3vw,38px)}
+.hero__txt{max-width:700px;justify-items:center}
+.hero .cta{justify-items:center}
+@media (max-width:640px){
+  .hero{padding:8px}
+  .hero__in{padding:104px 14px 28px;text-align:left;align-items:stretch}
+  .hero h1{font-size:clamp(24px,7.2vw,32px)}
+  .hero__txt{justify-items:start}
+  .vsl__frame{border-radius:14px}
+  .vsl__nota{align-self:center}
+}
 </style>
 </head>
 <body>
@@ -629,17 +658,23 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
     <div class="hero__fx"></div>
     <div class="hero__dots"></div>
     <div class="aurora hero__aurora"></div>
-    <svg class="hero__simbolo aw" aria-hidden="true"><use href="#aw-s"/></svg>
     <div class="noise"></div>
-    <span class="slot-pill hero__slot"><svg class="i"><use href="#fi-rr-picture"/></svg>Espaço para foto ou vídeo de fundo<span class="so-desk">&nbsp;· 1920 × 1080</span></span>
     <div class="hero__in">
       <h1 class="rv">Venda <b>mais carros</b>, aumente seu potencial de lucro e tenha o controle de toda a sua revenda com <b>um único sistema.</b></h1>
+      <div class="vsl rv" style="--d:.1s">
+        <div class="vsl__frame">
+          <vturb-smartplayer id="vid-6b100e4449c68e201e4733f6" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+          <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/1afc7d96-aa50-4bfd-ac1d-afed416105b9/players/6b100e4449c68e201e4733f6/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+        </div>
+        <span class="vsl-gatilho" aria-hidden="true"></span>
+        <p class="vsl__nota"><svg class="i"><use href="#fi-rr-play"/></svg>Assista ao vídeo até o final</p>
+      </div>
       <div class="hero__row">
         <div class="hero__txt rv" style="--d:.12s">
           <p class="lead">Descubra como a AutoWeb conecta inteligência artificial, ferramentas de vendas e gestão completa para ajudar sua revenda a encontrar compradores, fechar mais negócios e simplificar sua operação.</p>
           <p>E nossa equipe ainda ajuda você a configurar o sistema para começar a utilizar essa tecnologia dentro da sua loja.</p>
         </div>
-        <div class="cta rv" style="--d:.24s">
+        <div class="cta rv esconder" style="--d:.24s">
           <a class="btn" href="#oferta"><span class="btn__t">Quero vender mais com a AutoWeb</span><span class="arw"><svg class="i"><use href="#fi-rr-arrow-up-right"/></svg></span></a>
           <span class="selo"><svg class="i"><use href="#fi-rr-user-headset"/></svg>Nossa equipe ajuda você a configurar o sistema</span>
         </div>
@@ -648,13 +683,13 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
   </div>
 </section>
 
-<div class="faixas" aria-hidden="true">
+<div class="faixas esconder" aria-hidden="true">
   <div class="faixa faixa--b" data-faixa></div>
   <div class="faixa faixa--a" data-faixa></div>
 </div>
 
 <!-- ============ IMAGINE ============ -->
-<section class="sec" id="imagine">
+<section class="sec esconder" id="imagine">
   <div class="container">
     <div class="split">
       <div class="gruda">
@@ -675,7 +710,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ TEIA DE VENDAS ============ -->
-<section class="sec teia" id="teia" style="padding-top:20px">
+<section class="sec teia esconder" id="teia" style="padding-top:20px">
   <div class="container">
     <div class="head center">
       <span class="eyebrow rv">Além da gestão</span>
@@ -741,7 +776,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ CONECTADAS ============ -->
-<section class="sec" id="conectadas" style="padding-top:20px">
+<section class="sec esconder" id="conectadas" style="padding-top:20px">
   <div class="container">
     <div class="split split--meio">
       <div class="teia-d rv ordem-1" aria-hidden="true">
@@ -782,7 +817,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ DOCUMENTAÇÃO (faixa clara) ============ -->
-<section class="sec roxa" id="gestao">
+<section class="sec roxa esconder" id="gestao">
   <div class="divisor" style="--de-cima:#08060c" aria-hidden="true"><svg class="divisor__curva" viewBox="0 0 130 38"><path d="M0 0C28 0 34 38 65 38C96 38 102 0 130 0Z"/></svg><span class="divisor__selo"><svg class="i"><use href="#fi-rr-arrow-down"/></svg></span></div>
   <div class="container">
     <div class="split">
@@ -818,7 +853,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ ESTOQUE ============ -->
-<section class="sec" id="estoque">
+<section class="sec esconder" id="estoque">
   <div class="container">
     <div class="split split--meio">
       <figure class="foto rv" style="--ar:4/5;--r:28px"><!-- <img src="assets/estoque.jpg" alt="Veículos no pátio da revenda"> -->
@@ -845,7 +880,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ LUCRO ============ -->
-<section class="sec" id="lucro" style="padding-top:20px">
+<section class="sec esconder" id="lucro" style="padding-top:20px">
   <div class="container">
     <div class="head center">
       <span class="eyebrow rv">Controle de lucro</span>
@@ -867,7 +902,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ EQUIPE ============ -->
-<section class="sec" id="equipe" style="padding-top:20px">
+<section class="sec esconder" id="equipe" style="padding-top:20px">
   <div class="container">
     <div class="pfoto rv">
       <!-- FOTO DE FUNDO: descomente e troque o arquivo
@@ -887,7 +922,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ IMPLEMENTAÇÃO (faixa clara) ============ -->
-<section class="sec light" id="implementacao">
+<section class="sec light esconder" id="implementacao">
   <div class="divisor" style="--de-cima:#08060c" aria-hidden="true"><svg class="divisor__curva" viewBox="0 0 130 38"><path d="M0 0C28 0 34 38 65 38C96 38 102 0 130 0Z"/></svg><span class="divisor__selo"><svg class="i"><use href="#fi-rr-arrow-down"/></svg></span></div>
   <div class="container">
     <div class="head center">
@@ -942,7 +977,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ SAMUEL ============ -->
-<section class="sec" id="samuel">
+<section class="sec esconder" id="samuel">
   <div class="container">
     <div class="split split--meio">
       <figure class="foto stories rv"><!-- <img src="assets/samuel.jpg" alt="Samuel, lojista e parte do laboratório da AutoWeb"> -->
@@ -962,7 +997,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ PROVA ============ -->
-<section class="sec" id="prova" style="padding-top:20px">
+<section class="sec esconder" id="prova" style="padding-top:20px">
   <div class="container">
     <div class="head">
       <span class="eyebrow rv">Na prática</span>
@@ -1001,10 +1036,10 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
   </div>
 </section>
 
-<div class="faixa faixa--reta" data-faixa aria-hidden="true"></div>
+<div class="faixa faixa--reta esconder" data-faixa aria-hidden="true"></div>
 
 <!-- ============ TUDO INCLUSO ============ -->
-<section class="sec incl" id="incluso">
+<section class="sec incl esconder" id="incluso">
   <div class="container">
     <div class="head center">
       <span class="eyebrow rv">Tudo conectado</span>
@@ -1048,7 +1083,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ OFERTA ============ -->
-<section class="sec" id="oferta" style="padding-top:20px">
+<section class="sec esconder" id="oferta" style="padding-top:20px">
   <div class="container">
     <div class="oferta light rv">
       <div class="oferta__l">
@@ -1074,7 +1109,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec" id="faq" style="padding-top:20px">
+<section class="sec esconder" id="faq" style="padding-top:20px">
   <div class="container">
     <div class="split">
       <div class="gruda">
@@ -1096,7 +1131,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 </section>
 
 <!-- ============ CTA FINAL ============ -->
-<section class="sec final" id="final" style="padding-top:20px;padding-bottom:40px">
+<section class="sec final esconder" id="final" style="padding-top:20px;padding-bottom:40px">
   <div class="container">
     <div class="final__card rv">
       <div class="painel__dots"></div>
@@ -1128,7 +1163,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 <!-- ============ RODAPÉ ============ -->
 <footer class="rodape">
   <div class="container">
-    <svg class="rodape__nome" aria-hidden="true"><use href="#aw-n"/></svg>
+    <svg class="rodape__nome esconder" aria-hidden="true"><use href="#aw-n"/></svg>
     <div class="rodape__row">
       <span>© 2026 AutoWeb. Todos os direitos reservados.</span>
       <span class="rodape__links"><a class="vai" href="#">Políticas de privacidade</a><span>|</span><a class="vai" href="#">Termos de uso</a></span>
@@ -1143,6 +1178,7 @@ h3{font:600 clamp(20px,1.7vw,25px)/1.14 var(--display);font-stretch:normal;lette
 /* ===== CONFIGURAÇÃO: preencha quando tiver os links ===== */
 const CHECKOUT = '';   // link de contratação (checkout, formulário ou WhatsApp). Vazio = botões rolam até o preço
 const WHATSAPP = '';   // só números, com DDI. Ex.: 5511999999999. Vazio = botão flutuante escondido
+const VSL_DELAY = 180; // segundos de VÍDEO assistido até liberar o resto da página (3 min). 0 = sem trava
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -1200,7 +1236,32 @@ function linhas(h) {
   h.innerHTML = ls.map((l, i) => `<span class="ze__l" style="--i:${i}">${l.trim()}</span>`).join(' ');
   h.classList.add('is-pronto'); io.observe(h);
 }
-if (!RM) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => $$('h2.ze').forEach(linhas));
+const prepararZe = () => { if (!RM) $$('h2.ze:not(.is-pronto)').filter(h => h.offsetParent).forEach(linhas); };
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(prepararZe);
+
+/* VSL: libera o resto da página depois de VSL_DELAY segundos de vídeo assistido */
+(() => {
+  const KEY = 'aw_vsl', html = document.documentElement; let feito = false;
+  const libera = () => {
+    if (feito) return; feito = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    html.classList.remove('vsl-lock');
+    requestAnimationFrame(() => { prepararZe(); dispatchEvent(new Event('resize')); dispatchEvent(new Event('scroll')); });
+  };
+  if (!html.classList.contains('vsl-lock') || VSL_DELAY <= 0) { html.classList.remove('vsl-lock'); return; }
+  const player = document.querySelector('vturb-smartplayer'), gatilho = document.querySelector('.vsl-gatilho');
+  let pronto = false;
+  if (player && gatilho) {
+    new MutationObserver(() => { if (gatilho.style.display && gatilho.style.display !== 'none') libera(); })
+      .observe(gatilho, { attributes: true, attributeFilter: ['style', 'class'] });
+    player.addEventListener('player:ready', () => {
+      pronto = true;
+      try { player.displayHiddenElements(VSL_DELAY, ['.vsl-gatilho'], { persist: true }); } catch (e) { setTimeout(libera, VSL_DELAY * 1000); }
+    });
+  }
+  /* se o player não carregar, libera pelo relógio para ninguém ficar preso */
+  setTimeout(() => { if (!pronto) setTimeout(libera, Math.max(0, VSL_DELAY - 20) * 1000); }, 20000);
+})();
 
 /* luz de borda no ponteiro */
 if (matchMedia('(hover:hover)').matches) $$('[data-luz]').forEach(grupo => {
