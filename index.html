@@ -642,7 +642,7 @@ html.vsl-lock .rodape{padding-top:10px}
       <a href="#faq">Dúvidas</a>
     </nav>
     <div class="nav__dir">
-      <a class="nav__cta" href="#oferta">Quero a AutoWeb <svg class="i"><use href="#fi-rr-arrow-up-right"/></svg></a>
+      <a class="nav__cta" href="#oferta" data-checkout>Quero a AutoWeb <svg class="i"><use href="#fi-rr-arrow-up-right"/></svg></a>
       <button class="nav__burger" id="burger" aria-label="Abrir menu"><svg class="i"><use href="#fi-rr-menu-burger"/></svg></button>
     </div>
   </div>
@@ -675,7 +675,7 @@ html.vsl-lock .rodape{padding-top:10px}
           <p>E nossa equipe ainda ajuda você a configurar o sistema para começar a utilizar essa tecnologia dentro da sua loja.</p>
         </div>
         <div class="cta rv esconder" style="--d:.24s">
-          <a class="btn" href="#oferta"><span class="btn__t">Quero vender mais com a AutoWeb</span><span class="arw"><svg class="i"><use href="#fi-rr-arrow-up-right"/></svg></span></a>
+          <a class="btn" href="#oferta" data-checkout><span class="btn__t">Quero vender mais com a AutoWeb</span><span class="arw"><svg class="i"><use href="#fi-rr-arrow-up-right"/></svg></span></a>
           <span class="selo"><svg class="i"><use href="#fi-rr-user-headset"/></svg>Nossa equipe ajuda você a configurar o sistema</span>
         </div>
       </div>
@@ -808,7 +808,7 @@ html.vsl-lock .rodape{padding-top:10px}
         </ul>
         <p class="rv" style="max-width:520px;margin-bottom:36px"><strong>E todas fazem parte de um sistema desenvolvido para ajudar sua revenda a vender mais.</strong></p>
         <div class="cta rv">
-          <a class="btn" href="#oferta"><span class="btn__t">Quero a Teia de Vendas na minha revenda</span><span class="arw"><svg class="i"><use href="#fi-rr-arrow-up-right"/></svg></span></a>
+          <a class="btn" href="#oferta" data-checkout><span class="btn__t">Quero a Teia de Vendas na minha revenda</span><span class="arw"><svg class="i"><use href="#fi-rr-arrow-up-right"/></svg></span></a>
           <span class="selo"><svg class="i"><use href="#fi-rr-shield-check"/></svg>Cinco ferramentas conectadas em um único sistema</span>
         </div>
       </div>
@@ -1176,7 +1176,7 @@ html.vsl-lock .rodape{padding-top:10px}
 
 <script>
 /* ===== CONFIGURAÇÃO: preencha quando tiver os links ===== */
-const CHECKOUT = '';   // link de contratação (checkout, formulário ou WhatsApp). Vazio = botões rolam até o preço
+const CHECKOUT = 'https://pay.kiwify.com.br/fezti0e';   // checkout Kiwify "Plano Auto web" (AUTOWEB SISTEMAS DE INFORMATICA LTDA). Vazio = botões rolam até o preço
 const WHATSAPP = '';   // só números, com DDI. Ex.: 5511999999999. Vazio = botão flutuante escondido
 const VSL_DELAY = 180; // segundos de VÍDEO assistido até liberar o resto da página (3 min). 0 = sem trava
 
@@ -1185,7 +1185,14 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 /* links */
-if (CHECKOUT) $$('[data-checkout]').forEach(a => { a.href = CHECKOUT; a.target = '_blank'; a.rel = 'noopener'; });
+if (CHECKOUT) {
+  /* repassa as UTMs do anúncio para a Kiwify, para a venda aparecer com a origem certa */
+  let destino = CHECKOUT;
+  try { const u = new URL(CHECKOUT), q = new URLSearchParams(location.search);
+    q.forEach((v, k) => { if (/^(utm_[a-z]+|src|sck|fbclid|gclid)$/i.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v); });
+    destino = u.toString(); } catch (e) {}
+  $$('[data-checkout]').forEach(a => { a.href = destino; a.target = '_blank'; a.rel = 'noopener'; });
+}
 if (WHATSAPP) { const z = document.getElementById('zap'); z.classList.add('on'); z.querySelector('a').href = 'https://wa.me/' + WHATSAPP;
   setTimeout(() => z.classList.add('dica'), 5000); setTimeout(() => { z.classList.remove('dica'); z.classList.add('alerta'); }, 15000); }
 
